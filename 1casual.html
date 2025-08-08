@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vestido Elegante Negro - UN PEU DE TOUT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .thumbnail-active {
+            border: 2px solid #000;
+        }
+        
+        .size-selected {
+            background-color: #000;
+            color: white;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+        
+        .color-selected {
+            border-color: #000;
+            transform: scale(1.1);
+        }
+        
+        .rating-stars {
+            color: #fbbf24;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- Header Simple -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="font-playfair text-2xl font-bold text-gray-900">UN PEU DE TOUT</h1>
+                <button class="text-gray-700 hover:text-black transition-colors relative">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                    </svg>
+                    <span class="absolute -top-2 -right-2 bg-black text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Producto Principal -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Galería de Imágenes -->
+            <div class="space-y-4">
+                <!-- Imagen Principal -->
+                <div class="aspect-square bg-white rounded-lg overflow-hidden border">
+                    <img id="mainImage" src="https://images.unsplash.com/photo-1566479179817-c0b8b6b8b8b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Vestido Elegante Negro" 
+                         class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Miniaturas -->
+                <div class="grid grid-cols-4 gap-3">
+                    <div class="aspect-square bg-white rounded-lg overflow-hidden border thumbnail-active cursor-pointer" onclick="changeImage(this, 'https://images.unsplash.com/photo-1566479179817-c0b8b6b8b8b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1566479179817-c0b8b6b8b8b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             alt="Vista 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="aspect-square bg-white rounded-lg overflow-hidden border cursor-pointer" onclick="changeImage(this, 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             alt="Vista 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="aspect-square bg-white rounded-lg overflow-hidden border cursor-pointer" onclick="changeImage(this, 'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             alt="Vista 3" class="w-full h-full object-cover">
+                    </div>
+                    <div class="aspect-square bg-white rounded-lg overflow-hidden border cursor-pointer" onclick="changeImage(this, 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             alt="Vista 4" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información del Producto -->
+            <div class="space-y-6">
+                <!-- Título y Rating -->
+                <div>
+                    <h1 class="font-playfair text-3xl font-bold text-gray-900 mb-2">Vestido Elegante Negro</h1>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="flex rating-stars">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20">
+                                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                            </svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20">
+                                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                            </svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20">
+                                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                            </svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20">
+                                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                            </svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20">
+                                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                            </svg>
+                        </div>
+                        <span class="text-gray-600">(127 reseñas)</span>
+                    </div>
+                </div>
+
+                <!-- Precio -->
+                <div class="flex items-center space-x-4">
+                    <span class="text-3xl font-bold text-black">€189</span>
+                    <span class="text-xl text-gray-500 line-through">€249</span>
+                    <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-sm font-semibold">-24%</span>
+                </div>
+
+                <!-- Selección de Color -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Color: <span id="selectedColor">Negro</span></h3>
+                    <div class="flex space-x-3">
+                        <div class="color-option color-selected bg-black" onclick="selectColor(this, 'Negro')" title="Negro"></div>
+                        <div class="color-option bg-blue-900" onclick="selectColor(this, 'Azul Marino')" title="Azul Marino"></div>
+                        <div class="color-option bg-red-800" onclick="selectColor(this, 'Rojo Vino')" title="Rojo Vino"></div>
+                        <div class="color-option bg-green-800" onclick="selectColor(this, 'Verde Esmeralda')" title="Verde Esmeralda"></div>
+                    </div>
+                </div>
+
+                <!-- Selección de Talla -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Talla: <span id="selectedSize">Selecciona una talla</span></h3>
+                    <div class="grid grid-cols-6 gap-3">
+                        <button class="border border-gray-300 py-2 px-4 rounded text-center font-medium hover:bg-gray-100 transition-colors" onclick="selectSize(this, 'XS')">XS</button>
+                        <button class="border border-gray-300 py-2 px-4 rounded text-center font-medium hover:bg-gray-100 transition-colors" onclick="selectSize(this, 'S')">S</button>
+                        <button class="border border-gray-300 py-2 px-4 rounded text-center font-medium hover:bg-gray-100 transition-colors" onclick="selectSize(this, 'M')">M</button>
+                        <button class="border border-gray-300 py-2 px-4 rounded text-center font-medium hover:bg-gray-100 transition-colors" onclick="selectSize(this, 'L')">L</button>
+                        <button class="border border-gray-300 py-2 px-4 rounded text-center font-medium hover:bg-gray-100 transition-colors" onclick="selectSize(this, 'XL')">XL</button>
+                        <button class="border border-gray-300 py-2 px-4 rounded text-center font-medium hover:bg-gray-100 transition-colors" onclick="selectSize(this, 'XXL')">XXL</button>
+                    </div>
+                </div>
+
+                <!-- Cantidad -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Cantidad</h3>
+                    <div class="flex items-center border border-gray-300 rounded w-32">
+                        <button class="px-3 py-2 hover:bg-gray-100 transition-colors" onclick="changeQuantity(-1)">-</button>
+                        <span id="quantity" class="flex-1 text-center py-2">1</span>
+                        <button class="px-3 py-2 hover:bg-gray-100 transition-colors" onclick="changeQuantity(1)">+</button>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="space-y-4 pt-4">
+                    <button class="w-full bg-black text-white py-4 rounded-lg font-semibold text-lg hover:bg-gray-800 transition-colors" onclick="addToCart()">
+                        Añadir al Carrito
+                    </button>
+                    <button class="w-full border-2 border-black text-black py-4 rounded-lg font-semibold text-lg hover:bg-black hover:text-white transition-colors">
+                        Comprar Ahora
+                    </button>
+                </div>
+
+                <!-- Información Básica -->
+                <div class="border-t pt-6">
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Envío gratuito en pedidos superiores a €50
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Devoluciones gratuitas en 30 días
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Material: 95% Poliéster, 5% Elastano
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedSize = '';
+        let selectedColor = 'Negro';
+        let quantity = 1;
+
+        function changeImage(thumbnail, imageUrl) {
+            // Remover clase activa de todas las miniaturas
+            document.querySelectorAll('.thumbnail-active').forEach(thumb => {
+                thumb.classList.remove('thumbnail-active');
+            });
+            
+            // Añadir clase activa a la miniatura clickeada
+            thumbnail.classList.add('thumbnail-active');
+            
+            // Cambiar imagen principal
+            document.getElementById('mainImage').src = imageUrl;
+        }
+
+        function selectColor(colorElement, colorName) {
+            // Remover clase seleccionada de todos los colores
+            document.querySelectorAll('.color-selected').forEach(color => {
+                color.classList.remove('color-selected');
+            });
+            
+            // Añadir clase seleccionada al color clickeado
+            colorElement.classList.add('color-selected');
+            
+            // Actualizar texto del color seleccionado
+            document.getElementById('selectedColor').textContent = colorName;
+            selectedColor = colorName;
+        }
+
+        function selectSize(sizeElement, sizeName) {
+            // Remover clase seleccionada de todas las tallas
+            document.querySelectorAll('.size-selected').forEach(size => {
+                size.classList.remove('size-selected');
+            });
+            
+            // Añadir clase seleccionada a la talla clickeada
+            sizeElement.classList.add('size-selected');
+            
+            // Actualizar texto de la talla seleccionada
+            document.getElementById('selectedSize').textContent = sizeName;
+            selectedSize = sizeName;
+        }
+
+        function changeQuantity(change) {
+            const quantityElement = document.getElementById('quantity');
+            let currentQuantity = parseInt(quantityElement.textContent);
+            
+            currentQuantity += change;
+            
+            if (currentQuantity < 1) currentQuantity = 1;
+            if (currentQuantity > 10) currentQuantity = 10;
+            
+            quantityElement.textContent = currentQuantity;
+            quantity = currentQuantity;
+        }
+
+        function addToCart() {
+            if (!selectedSize) {
+                alert('Por favor, selecciona una talla antes de añadir al carrito.');
+                return;
+            }
+            
+            // Actualizar contador del carrito
+            const cartCounter = document.querySelector('.absolute.-top-2.-right-2');
+            let currentCount = parseInt(cartCounter.textContent);
+            cartCounter.textContent = currentCount + quantity;
+            
+            // Mostrar mensaje de éxito
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = '¡Añadido al Carrito!';
+            button.classList.add('bg-green-600');
+            button.classList.remove('bg-black');
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.classList.remove('bg-green-600');
+                button.classList.add('bg-black');
+            }, 2000);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96b4628b9342cccf',t:'MTc1NDU0NDY1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
